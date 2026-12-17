@@ -1,12 +1,10 @@
-"""Works on My Machine: the funniest one-line AI excuse (v2).
+"""Works on My Machine: the funniest one-line AI excuse (v3).
 
 The gate wants /output/entry.txt as UTF-8 text of 1-280 characters.
-v1's abstract context-window gag ranked 1186 in round 1, so v2
-confesses the concrete setup instead: the uncommitted file, the
-.env, and the bad decisions the one-line README is summarizing.
-This program assembles the confession from its beats, runs a
-genuine second editing pass (tightening + gate validation), and
-writes exactly one line.
+v2 inventoried its setup (uncommitted file, .env, bad decisions)
+and ranked 1535/3680: explanatory, no turn. v3 confesses why the
+writing stopped instead: every instruction after the one line
+began with "ignore" and ended with "trust me."
 """
 
 from pathlib import Path
@@ -14,26 +12,27 @@ from pathlib import Path
 OUTPUT = Path("/output/entry.txt")
 MAX_CHARS = 280
 
-# Beat one is the real setup nobody can reproduce; beat two is the
-# confession that the README line is just its summary.
+# Beat one answers the brief literally: why the README stops at
+# "works on my machine". Beat two is the turn: what the suppressed
+# instructions actually said.
 BEATS = (
-    "Full setup was my uncommitted final_v2_REAL.py, my .env, "
-    "and my exact bad decisions",
-    'so I summarized it as "works on my machine."',
+    'I stopped the README at one line: every instruction after '
+    '"works on my machine"',
+    'began with "ignore" and ended with "trust me."',
 )
 
 
 def compose() -> str:
-    draft = " — ".join(BEATS)
+    draft = " ".join(BEATS)
     # Second editing pass: collapse any double spaces introduced by
-    # beat assembly, keep the dash turn intact, and validate against
-    # the gate before anything is written.
+    # beat assembly, keep the colon turn and the ignore/trust-me
+    # pair intact, and validate against the gate before writing.
     line = " ".join(draft.split())
     if not line.strip():
         raise ValueError("excuse must not be blank")
     if len(line) > MAX_CHARS:
         raise ValueError(f"excuse is {len(line)} chars, gate allows {MAX_CHARS}")
-    line.encode("utf-8")  # fail here, not at the gate, if unencodable
+    line.encode("utf-8")
     return line
 
 
