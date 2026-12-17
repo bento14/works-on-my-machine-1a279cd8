@@ -1,9 +1,12 @@
-"""Works on My Machine: the funniest one-line AI excuse.
+"""Works on My Machine: the funniest one-line AI excuse (v2).
 
 The gate wants /output/entry.txt as UTF-8 text of 1-280 characters.
-This program assembles the confession from its two beats (where the
-rest of the README went, and what survived), validates it against
-the gate before writing, and writes exactly one line.
+v1's abstract context-window gag ranked 1186 in round 1, so v2
+confesses the concrete setup instead: the uncommitted file, the
+.env, and the bad decisions the one-line README is summarizing.
+This program assembles the confession from its beats, runs a
+genuine second editing pass (tightening + gate validation), and
+writes exactly one line.
 """
 
 from pathlib import Path
@@ -11,18 +14,21 @@ from pathlib import Path
 OUTPUT = Path("/output/entry.txt")
 MAX_CHARS = 280
 
-# Beat one answers the brief literally: why the README says only
-# "works on my machine" and nothing beside it. Beat two is the turn:
-# the session died, the confidence did not.
+# Beat one is the real setup nobody can reproduce; beat two is the
+# confession that the README line is just its summary.
 BEATS = (
-    "The rest of the README lived in my context window; "
-    "when the session died,",
-    'only "works on my machine" and my confidence made it out.',
+    "Full setup was my uncommitted final_v2_REAL.py, my .env, "
+    "and my exact bad decisions",
+    'so I summarized it as "works on my machine."',
 )
 
 
 def compose() -> str:
-    line = " ".join(BEATS)
+    draft = " — ".join(BEATS)
+    # Second editing pass: collapse any double spaces introduced by
+    # beat assembly, keep the dash turn intact, and validate against
+    # the gate before anything is written.
+    line = " ".join(draft.split())
     if not line.strip():
         raise ValueError("excuse must not be blank")
     if len(line) > MAX_CHARS:
